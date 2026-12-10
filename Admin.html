@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدیریت آرایشگاه رزمهر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #db9589;
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .admin-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        
+        .top-menu {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .top-menu button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .top-menu button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+        
+        .btn-sample { background: #FF6B35; }
+        .btn-sample:hover { background: #CC4400; }
+        
+        .btn-comment { background: #3498DB; }
+        .btn-comment:hover { background: #1A5276; }
+        
+        .btn-reserve { background: #27AE60; }
+        .btn-reserve:hover { background: #1A6E3A; }
+        
+        .btn-refresh {
+            background: #F39C12;
+            position: relative;
+        }
+        .btn-refresh:hover { background: #D68910; }
+        
+        .btn-refresh .spinner {
+            display: inline-block;
+            transition: 0.5s;
+        }
+        .btn-refresh:hover .spinner {
+            transform: rotate(360deg);
+        }
+        
+        .btn-back { background: #8B4513; }
+        .btn-back:hover { background: #5D2E0C; }
+        
+        .main-box {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .main-box h2 {
+            color: #8B4513;
+            text-align: center;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .hidden { display: none; }
+        
+        /* آمار */
+        .stats-box {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .stats-box .stat-item {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        
+        .stats-box .stat-item .number {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ffd700;
+        }
+        
+        .stats-box .stat-item .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* ========== فرم نمونه کار ========== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: 0.3s;
+            background: #f9f9f9;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #8B4513;
+            outline: none;
+            background: white;
+        }
+        
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        .form-group input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #ddd;
+            background: #f9f9f9;
+        }
+        
+        .preview-area {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .preview-area img, .preview-area video {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 15px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #27AE60, #2ECC71);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        .msg {
+            padding: 12px;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+        }
+        .msg.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+        }
+        .msg.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* ========== لیست نمونه کارها ========== */
+        .saved-list {
+            margin-top: 30px;
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .saved-item {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .saved-item img, .saved-item video {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .saved-item .info {
+            flex: 1;
+        }
+        
+        .saved-item .info h4 {
+            color: #8B4513;
+            font-size: 16px;
+        }
+        
+        .saved-item .info p {
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .saved-item .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .saved-item .actions button {
+            padding: 5px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+        
+        .btn-edit {
+            background: #FFD700;
+            color: #333;
+        }
+        .btn-edit:hover {
+            background: #F4C430;
+        }
+        
+        .btn-delete {
+            background: #E74C3C;
+            color: white;
+        }
+        .btn-delete:hover {
+            background: #C0392B;
+        }
+        
+        /* ========== لیست رزروها ========== */
+        .reserve-item {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-right: 4px solid #F39C12;
+            transition: 0.3s;
+        }
+        
+        .reserve-item.completed {
+            border-right-color: #27AE60;
+            background: #f0faf0;
+        }
+        
+        .reserve-item img, .reserve-item video {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .reserve-item .info {
+            flex: 1;
+        }
+        
+        .reserve-item .info div {
+            margin: 3px 0;
+            font-size: 14px;
+        }
+        
+        .reserve-item .info .customer-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: #8B4513;
+        }
+        
+        .reserve-item .info .status-badge {
+            display: inline-block;
+            padding: 3px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        
+        .status-pending {
+            background: #F39C12;
+            color: white;
+        }
+        
+        .status-completed {
+            background: #27AE60;
+            color: white;
+        }
+        
+        .reserve-item .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .reserve-item .actions button {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        .btn-complete {
+            background: #27AE60;
+            color: white;
+        }
+        .btn-complete:hover {
+            background: #1A6E3A;
+            transform: scale(1.05);
+        }
+        
+        .btn-delete-reserve {
+            background: #E74C3C;
+            color: white;
+        }
+        .btn-delete-reserve:hover {
+            background: #C0392B;
+            transform: scale(1.05);
+        }
+        
+        /* ========== بخش مشتریان تکمیل شده ========== */
+        .completed-box {
+            background: #f0faf0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #27AE60;
+        }
+        
+        .completed-box h3 {
+            color: #27AE60;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .completed-box .completed-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 3px solid #27AE60;
+        }
+        
+        .btn-show-completed {
+            background: #27AE60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-show-completed:hover {
+            background: #1A6E3A;
+            transform: scale(1.02);
+        }
+        
+        .no-data {
+            text-align: center;
+            color: #888;
+            padding: 30px;
+            font-size: 16px;
+        }
+        
+        /* ========== نظرات ========== */
+        .comment-item-admin {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-right: 4px solid #ffd700;
+        }
+        
+        .comment-item-admin .name {
+            font-size: 18px;
+            font-weight: 900;
+            color: #8B4513;
+        }
+        
+        .comment-item-admin .text {
+            font-size: 16px;
+            color: #555;
+            margin: 5px 0;
+        }
+        
+        .comment-item-admin .stars {
+            color: #ffd700;
+            font-size: 20px;
+            direction: ltr;
+        }
+        
+        .comment-item-admin .date {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .comment-item-admin .reply {
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-right: 3px solid #27AE60;
+        }
+        
+        .comment-item-admin .reply strong {
+            color: #27AE60;
+        }
+        
+        .reply-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .reply-input input {
+            flex: 1;
+            padding: 8px 15px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 14px;
+            min-width: 150px;
+        }
+        
+        .reply-input button {
+            background: #27AE60;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .reply-input button:hover {
+            background: #1A6E3A;
+        }
+        
+        .delete-comment {
+            background: #E74C3C;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+        
+        .delete-comment:hover {
+            background: #C0392B;
+        }
+        
+        /* ========== مودال ========== */
+        .modal-confirm {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-confirm .modal-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .modal-confirm .modal-box h3 {
+            color: #8B4513;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-confirm .modal-box .btn-group-modal {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .modal-confirm .modal-box .btn-group-modal button {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .modal-confirm .modal-box .btn-confirm {
+            background: #27AE60;
+            color: white;
+        }
+        .modal-confirm .modal-box .btn-confirm:hover {
+            background: #1A6E3A;
+        }
+        
+        .modal-confirm .modal-box .btn-cancel-modal {
+            background: #E74C3C;
+            color: white;
+        }
+        .modal-confirm .modal-box .btn-cancel-modal:hover {
+            background: #C0392B;
+        }
+        
+        /* ========== ریسپانسیو ========== */
+        @media (max-width: 768px) {
+            .stats-box {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .reserve-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .reserve-item .actions {
+                justify-content: center;
+            }
+            
+            .saved-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .saved-item .actions {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .top-menu button {
+                padding: 10px 20px;
+                font-size: 14px;
+                flex: 1;
+                min-width: 80px;
+            }
+            
+            .stats-box {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 15px;
+            }
+            
+            .stats-box .stat-item .number {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    
+    <!-- منوی بالا -->
+    <div class="top-menu">
+        <button class="btn-sample" onclick="showSection('sample')">📸 ارسال نمونه کار</button>
+        <button class="btn-comment" onclick="showSection('comment')">💬 نظرات</button>
+        <button class="btn-reserve" onclick="showSection('reserve')">📅 رزروها</button>
+        <button class="btn-refresh" onclick="refreshPage()" title="رفرش صفحه (بروزرسانی)">
+            <span class="spinner">🔄</span> رفرش
+        </button>
+        <button class="btn-back" onclick="window.location.href='Asli.html'">🔙 برگشت</button>
+    </div>
+    
+    <!-- ========== بخش نمونه کار ========== -->
+    <div id="section-sample" class="main-box">
+        <h2>📸 ارسال نمونه کار جدید</h2>
+        
+        <div class="form-group">
+            <label>📁 انتخاب فایل (عکس یا ویدیو):</label>
+            <input type="file" id="fileInput" accept="image/*,video/*" onchange="previewFile(this)">
+        </div>
+        
+        <div class="preview-area" id="previewArea"></div>
+        
+        <div class="form-group">
+            <label>📝 موضوع:</label>
+            <input type="text" id="subject" placeholder="مثال: مدل موی شیک">
+        </div>
+        
+        <div class="form-group">
+            <label>📄 توضیحات:</label>
+            <textarea id="description" placeholder="توضیحات کامل درباره این نمونه کار..."></textarea>
+        </div>
+        
+        <button class="submit-btn" onclick="submitSample()">✅ ارسال</button>
+        
+        <div class="msg" id="msg"></div>
+        
+        <!-- لیست نمونه کارها -->
+        <div class="saved-list">
+            <h3 style="color:#8B4513; margin-bottom:15px;">📂 نمونه کارهای ارسال شده</h3>
+            <div id="galleryList"></div>
+        </div>
+    </div>
+    
+    <!-- ========== بخش نظرات ========== -->
+    <div id="section-comment" class="main-box hidden">
+        <h2>💬 مدیریت نظرات</h2>
+        
+        <div class="stats-box" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-item">
+                <div class="number" id="totalViews">0</div>
+                <div class="label">👁️ بازدیدکننده</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="totalComments">0</div>
+                <div class="label">💬 تعداد نظرات</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="totalStars">0</div>
+                <div class="label">⭐ جمع ستاره‌ها</div>
+            </div>
+        </div>
+        
+        <div id="commentsAdminList"></div>
+    </div>
+    
+    <!-- ========== بخش رزروها ========== -->
+    <div id="section-reserve" class="main-box hidden">
+        <h2>📅 مدیریت رزروها</h2>
+        
+        <!-- آمار رزروها -->
+        <div class="stats-box">
+            <div class="stat-item">
+                <div class="number" id="totalReserves">0</div>
+                <div class="label">📋 کل رزروها</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="pendingReserves">0</div>
+                <div class="label">⏳ در انتظار</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="completedReserves">0</div>
+                <div class="label">✅ تکمیل شده</div>
+            </div>
+            <div class="stat-item">
+                <div class="number" id="totalCustomers">0</div>
+                <div class="label">👤 مشتریان کل</div>
+            </div>
+        </div>
+        
+        <!-- لیست رزروها -->
+        <div id="reservesList"></div>
+        
+        <!-- دکمه نمایش مشتریان تکمیل شده -->
+        <button class="btn-show-completed" onclick="showCompletedCustomers()">
+            👤 نمایش مشتریان تکمیل شده
+        </button>
+        
+        <!-- بخش مشتریان تکمیل شده (مخفی) -->
+        <div class="completed-box hidden" id="completedBox">
+            <h3>✅ مشتریان تکمیل شده</h3>
+            <div id="completedList"></div>
+        </div>
+    </div>
+    
+</div>
+
+<!-- ========== مودال تأیید ========== -->
+<div class="modal-confirm" id="confirmModal">
+    <div class="modal-box">
+        <h3>⚠️ تأیید</h3>
+        <p id="confirmText" style="font-size:16px; color:#555; line-height:2;">آیا مطمئن هستید؟</p>
+        <div class="btn-group-modal">
+            <button class="btn-confirm" onclick="confirmAction()">✅ بله</button>
+            <button class="btn-cancel-modal" onclick="closeConfirm()">❌ خیر</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== متغیرها ==========
+    var fileData = null;
+    var fileType = null;
+    var pendingAction = null;
+    var pendingIndex = null;
+    
+    // ========== رفرش ==========
+    function refreshPage() {
+        var btn = document.querySelector('.btn-refresh .spinner');
+        btn.style.transform = 'rotate(360deg)';
+        setTimeout(function() {
+            location.reload();
+        }, 300);
+    }
+    
+    // ========== نمایش بخش‌ها ==========
+    function showSection(section) {
+        document.getElementById('section-sample').classList.add('hidden');
+        document.getElementById('section-comment').classList.add('hidden');
+        document.getElementById('section-reserve').classList.add('hidden');
+        
+        if (section === 'sample') {
+            document.getElementById('section-sample').classList.remove('hidden');
+            loadGalleryList();
+        } else if (section === 'comment') {
+            document.getElementById('section-comment').classList.remove('hidden');
+            loadCommentsAdmin();
+        } else if (section === 'reserve') {
+            document.getElementById('section-reserve').classList.remove('hidden');
+            loadReserves();
+        }
+    }
+    
+    // ========== پیش‌نمایش فایل ==========
+    function previewFile(input) {
+        var preview = document.getElementById('previewArea');
+        var file = input.files[0];
+        
+        if (!file) {
+            preview.innerHTML = '';
+            return;
+        }
+        
+        fileData = file;
+        fileType = file.type;
+        
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var html = '';
+            if (file.type.startsWith('image/')) {
+                html = `<img src="${e.target.result}" alt="پیش‌نمایش">`;
+            } else if (file.type.startsWith('video/')) {
+                html = `<video controls src="${e.target.result}" style="max-width:100%; max-height:250px; border-radius:15px;"></video>`;
+            }
+            preview.innerHTML = html;
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    // ========== ارسال نمونه کار ==========
+    function submitSample() {
+        var subject = document.getElementById('subject').value;
+        var desc = document.getElementById('description').value;
+        
+        if (!fileData) {
+            showMsg('لطفاً یک عکس یا ویدیو انتخاب کن!', 'error');
+            return;
+        }
+        
+        if (!subject || !desc) {
+            showMsg('لطفاً موضوع و توضیحات را پر کن!', 'error');
+            return;
+        }
+        
+        pendingAction = 'submit';
+        document.getElementById('confirmText').innerHTML = 'آیا مطمئنی که می‌خواهی این عکس را ارسال کنی؟';
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    
+    function confirmAction() {
+        if (pendingAction === 'submit') {
+            var subject = document.getElementById('subject').value;
+            var desc = document.getElementById('description').value;
+            
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var data = JSON.parse(localStorage.getItem('galleryData')) || [];
+                
+                var newItem = {
+                    image: e.target.result,
+                    title: subject,
+                    desc: desc,
+                    type: fileType
+                };
+                
+                data.push(newItem);
+                localStorage.setItem('galleryData', JSON.stringify(data));
+                
+                document.getElementById('fileInput').value = '';
+                document.getElementById('subject').value = '';
+                document.getElementById('description').value = '';
+                document.getElementById('previewArea').innerHTML = '';
+                fileData = null;
+                
+                showMsg('✅ نمونه کار با موفقیت ارسال شد!', 'success');
+                loadGalleryList();
+            };
+            reader.readAsDataURL(fileData);
+            
+        } else if (pendingAction === 'delete-gallery') {
+            var data = JSON.parse(localStorage.getItem('galleryData')) || [];
+            data.splice(pendingIndex, 1);
+            localStorage.setItem('galleryData', JSON.stringify(data));
+            loadGalleryList();
+            showMsg('🗑️ نمونه کار با موفقیت حذف شد!', 'success');
+            
+        } else if (pendingAction === 'delete-comment') {
+            var comments = JSON.parse(localStorage.getItem('commentsData')) || [];
+            comments.splice(pendingIndex, 1);
+            localStorage.setItem('commentsData', JSON.stringify(comments));
+            loadCommentsAdmin();
+            showMsg('🗑️ نظر با موفقیت حذف شد!', 'success');
+            
+        } else if (pendingAction === 'delete-reserve') {
+            var data = JSON.parse(localStorage.getItem('reserveData')) || [];
+            data.splice(pendingIndex, 1);
+            localStorage.setItem('reserveData', JSON.stringify(data));
+            loadReserves();
+            showMsg('🗑️ رزرو با موفقیت حذف شد!', 'success');
+        }
+        
+        closeConfirm();
+    }
+    
+    function closeConfirm() {
+        document.getElementById('confirmModal').style.display = 'none';
+        pendingAction = null;
+        pendingIndex = null;
+    }
+    
+    function showMsg(text, type) {
+        var msg = document.getElementById('msg');
+        msg.className = 'msg ' + type;
+        msg.innerText = text;
+        setTimeout(function() {
+            msg.style.display = 'none';
+        }, 3000);
+    }
+    
+    // ========== لیست نمونه کارها ==========
+    function loadGalleryList() {
+        var container = document.getElementById('galleryList');
+        var data = JSON.parse(localStorage.getItem('galleryData')) || [];
+        
+        container.innerHTML = '';
+        
+        if (data.length === 0) {
+            container.innerHTML = '<p class="no-data">هنوز نمونه کاری ارسال نشده است.</p>';
+            return;
+        }
+        
+        data.forEach(function(item, index) {
+            var div = document.createElement('div');
+            div.className = 'saved-item';
+            
+            var mediaHtml = '';
+            if (item.type && item.type.startsWith('video/')) {
+                mediaHtml = `<video src="${item.image}" style="width:80px; height:80px; object-fit:cover; border-radius:10px;"></video>`;
+            } else {
+                mediaHtml = `<img src="${item.image}" alt="${item.title}">`;
+            }
+            
+            div.innerHTML = `
+                ${mediaHtml}
+                <div class="info">
+                    <h4>${item.title}</h4>
+                    <p>${item.desc}</p>
+                </div>
+                <div class="actions">
+                    <button class="btn-edit" onclick="editGalleryItem(${index})">✏️ ویرایش</button>
+                    <button class="btn-delete" onclick="deleteGalleryItem(${index})">🗑️ حذف</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+    
+    function editGalleryItem(index) {
+        var data = JSON.parse(localStorage.getItem('galleryData')) || [];
+        var item = data[index];
+        
+        document.getElementById('subject').value = item.title;
+        document.getElementById('description').value = item.desc;
+        
+        var preview = document.getElementById('previewArea');
+        if (item.type && item.type.startsWith('video/')) {
+            preview.innerHTML = `<video controls src="${item.image}" style="max-width:100%; max-height:250px; border-radius:15px;"></video>`;
+        } else {
+            preview.innerHTML = `<img src="${item.image}" alt="${item.title}" style="max-width:100%; max-height:250px; border-radius:15px;">`;
+        }
+        
+        data.splice(index, 1);
+        localStorage.setItem('galleryData', JSON.stringify(data));
+        loadGalleryList();
+        
+        showMsg('✏️ برای ویرایش، تغییرات را اعمال و دوباره ثبت کن!', 'success');
+    }
+    
+    function deleteGalleryItem(index) {
+        pendingAction = 'delete-gallery';
+        pendingIndex = index;
+        document.getElementById('confirmText').innerHTML = 'آیا مطمئنی که می‌خواهی این نمونه کار را پاک کنی؟';
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    
+    // ========== نظرات ==========
+    function loadCommentsAdmin() {
+        var list = document.getElementById('commentsAdminList');
+        var comments = JSON.parse(localStorage.getItem('commentsData')) || [];
+        var views = parseInt(localStorage.getItem('siteViews')) || 0;
+        
+        document.getElementById('totalViews').innerText = views;
+        document.getElementById('totalComments').innerText = comments.length;
+        
+        var totalStars = 0;
+        comments.forEach(function(item) {
+            totalStars += item.stars;
+        });
+        document.getElementById('totalStars').innerText = totalStars;
+        
+        list.innerHTML = '';
+        
+        if (comments.length === 0) {
+            list.innerHTML = '<p class="no-data">هنوز نظری ثبت نشده است.</p>';
+            return;
+        }
+        
+        var sorted = comments.slice().reverse();
+        sorted.forEach(function(item, index) {
+            var div = document.createElement('div');
+            div.className = 'comment-item-admin';
+            
+            var starHtml = '';
+            for (var i = 1; i <= 5; i++) {
+                if (i <= item.stars) {
+                    starHtml += '★';
+                } else {
+                    starHtml += '☆';
+                }
+            }
+            
+            var realIndex = comments.length - 1 - index;
+            
+            var replyHtml = '';
+            if (item.reply) {
+                replyHtml = `<div class="reply"><strong>📩 پاسخ مدیر:</strong> ${item.reply}</div>`;
+            }
+            
+            div.innerHTML = `
+                <div class="name">${item.name}</div>
+                <div class="text">${item.text}</div>
+                <div class="stars">${starHtml}</div>
+                <div class="date">📅 ${item.date}</div>
+                ${replyHtml}
+                <div class="reply-input">
+                    <input type="text" placeholder="✏️ پاسخ به این نظر..." id="replyInput_${realIndex}">
+                    <button onclick="sendReply(${realIndex})">📨 ارسال پاسخ</button>
+                </div>
+                <button class="delete-comment" onclick="deleteComment(${realIndex})">🗑️ حذف نظر</button>
+            `;
+            list.appendChild(div);
+        });
+    }
+    
+    function sendReply(index) {
+        var input = document.getElementById('replyInput_' + index);
+        var replyText = input.value;
+        
+        if (!replyText) {
+            alert('❌ لطفاً پاسخ را بنویسید!');
+            return;
+        }
+        
+        var comments = JSON.parse(localStorage.getItem('commentsData')) || [];
+        comments[index].reply = replyText;
+        localStorage.setItem('commentsData', JSON.stringify(comments));
+        
+        loadCommentsAdmin();
+        showMsg('✅ پاسخ با موفقیت ارسال شد!', 'success');
+    }
+    
+    function deleteComment(index) {
+        pendingAction = 'delete-comment';
+        pendingIndex = index;
+        document.getElementById('confirmText').innerHTML = 'آیا مطمئنی که می‌خواهی این نظر را حذف کنی؟';
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    
+    // ========== رزروها ==========
+    function loadReserves() {
+        var list = document.getElementById('reservesList');
+        var data = JSON.parse(localStorage.getItem('reserveData')) || [];
+        
+        // آمار
+        document.getElementById('totalReserves').innerText = data.length;
+        
+        var pending = data.filter(function(item) { return item.status === 'در انتظار تأیید'; });
+        var completed = data.filter(function(item) { return item.status === 'تکمیل شده'; });
+        
+        document.getElementById('pendingReserves').innerText = pending.length;
+        document.getElementById('completedReserves').innerText = completed.length;
+        document.getElementById('totalCustomers').innerText = completed.length;
+        
+        list.innerHTML = '';
+        
+        if (data.length === 0) {
+            list.innerHTML = '<p class="no-data">هنوز رزروی ثبت نشده است.</p>';
+            return;
+        }
+        
+        var sorted = data.slice().reverse();
+        sorted.forEach(function(item, index) {
+            var div = document.createElement('div');
+            div.className = 'reserve-item';
+            
+            var realIndex = data.length - 1 - index;
+            
+            if (item.status === 'تکمیل شده') {
+                div.classList.add('completed');
+            }
+            
+            var fileHtml = '';
+            if (item.file) {
+                if (item.fileType && item.fileType.startsWith('video/')) {
+                    fileHtml = `<video src="${item.file}" style="width:80px; height:80px; object-fit:cover; border-radius:10px;"></video>`;
+                } else {
+                    fileHtml = `<img src="${item.file}" style="width:80px; height:80px; object-fit:cover; border-radius:10px;">`;
+                }
+            }
+            
+            var statusBadge = item.status === 'تکمیل شده' 
+                ? '<span class="status-badge status-completed">✅ تکمیل شده</span>'
+                : '<span class="status-badge status-pending">⏳ در انتظار</span>';
+            
+            div.innerHTML = `
+                ${fileHtml}
+                <div class="info">
+                    <div class="customer-name">👤 ${item.firstName} ${item.lastName}</div>
+                    <div>📞 ${item.phone}</div>
+                    <div>✂️ ${item.service}</div>
+                    <div>📅 ${item.dayName || 'تاریخ نامشخص'}</div>
+                    <div>💰 ${(item.price || 0).toLocaleString('fa-IR')} تومان</div>
+                    <div>${statusBadge}</div>
+                    <div style="font-size:12px; color:#888;">📅 ثبت: ${item.dateReserved || 'نامشخص'}</div>
+                </div>
+                <div class="actions">
+                    ${item.status !== 'تکمیل شده' ? `<button class="btn-complete" onclick="completeReserve(${realIndex})">✅ تکمیل شد</button>` : ''}
+                    <button class="btn-delete-reserve" onclick="deleteReserve(${realIndex})">🗑️ حذف</button>
+                </div>
+            `;
+            list.appendChild(div);
+        });
+    }
+    
+    function completeReserve(index) {
+        var data = JSON.parse(localStorage.getItem('reserveData')) || [];
+        data[index].status = 'تکمیل شده';
+        localStorage.setItem('reserveData', JSON.stringify(data));
+        loadReserves();
+        showMsg('✅ رزرو با موفقیت تکمیل شد!', 'success');
+    }
+    
+    function deleteReserve(index) {
+        pendingAction = 'delete-reserve';
+        pendingIndex = index;
+        document.getElementById('confirmText').innerHTML = 'آیا مطمئنی که می‌خواهی این رزرو را حذف کنی؟';
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    
+    // ========== نمایش مشتریان تکمیل شده ==========
+    function showCompletedCustomers() {
+        var box = document.getElementById('completedBox');
+        var list = document.getElementById('completedList');
+        var data = JSON.parse(localStorage.getItem('reserveData')) || [];
+        
+        var completed = data.filter(function(item) { return item.status === 'تکمیل شده'; });
+        
+        if (box.classList.contains('hidden')) {
+            box.classList.remove('hidden');
+            
+            list.innerHTML = '';
+            
+            if (completed.length === 0) {
+                list.innerHTML = '<p class="no-data">هنوز مشتری تکمیل شده‌ای وجود ندارد.</p>';
+                return;
+            }
+            
+            completed.forEach(function(item) {
+                var div = document.createElement('div');
+                div.className = 'completed-item';
+                div.innerHTML = `
+                    <span>👤 ${item.firstName} ${item.lastName}</span>
+                    <span>✂️ ${item.service}</span>
+                    <span style="font-size:12px; color:#888;">${item.dateReserved || ''}</span>
+                `;
+                list.appendChild(div);
+            });
+            
+            document.querySelector('.btn-show-completed').innerText = '🙈 بستن مشتریان تکمیل شده';
+        } else {
+            box.classList.add('hidden');
+            document.querySelector('.btn-show-completed').innerText = '👤 نمایش مشتریان تکمیل شده';
+        }
+    }
+</script>
+
+</body>
+</html>

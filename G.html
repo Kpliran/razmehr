@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>رزرو آرایشگاه رزمهر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ====== همه استایل‌ها مثل قبل ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #db9589, #c77d72);
+            font-family: 'Vazirmatn', sans-serif;
+            direction: rtl;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .reserve-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        
+        .reserve-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .reserve-box h1 {
+            color: #8B4513;
+            text-align: center;
+            font-weight: 900;
+            font-size: 36px;
+            margin-bottom: 5px;
+        }
+        
+        .reserve-box .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-group label .required {
+            color: #E74C3C;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: 0.3s;
+            background: #f9f9f9;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #8B4513;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+        
+        .form-group input.error, .form-group select.error {
+            border-color: #E74C3C !important;
+            background: #fff5f5 !important;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2) !important;
+        }
+        
+        .error-msg {
+            color: #E74C3C;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 700;
+        }
+        
+        .error-msg.show {
+            display: block;
+        }
+        
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M6 8L1 3h10z' fill='%23888'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 15px center;
+            cursor: pointer;
+        }
+        
+        .form-group input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #ddd;
+            background: #f9f9f9;
+        }
+        
+        .price-item {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid #8B4513;
+        }
+        
+        .price-item .name {
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .price-item .price {
+            color: #27AE60;
+            font-weight: 900;
+            font-size: 18px;
+        }
+        
+        .total-price {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: 900;
+        }
+        
+        .total-price span {
+            color: #ffd700;
+            font-size: 28px;
+        }
+        
+        .btn-group-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-group-form button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 120px;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(45deg, #27AE60, #2ECC71);
+            color: white;
+        }
+        .btn-submit:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-cancel {
+            background: #E74C3C;
+            color: white;
+        }
+        .btn-cancel:hover {
+            background: #C0392B;
+        }
+        
+        .btn-back {
+            background: #8B4513;
+            color: white;
+        }
+        .btn-back:hover {
+            background: #5D2E0C;
+        }
+        
+        .msg-box {
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .msg-box.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border-right: 4px solid #27AE60;
+        }
+        .msg-box.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border-right: 4px solid #E74C3C;
+        }
+        
+        .modal-custom {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-custom .modal-box {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .modal-custom .modal-box h3 {
+            color: #8B4513;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-custom .modal-box .modal-body {
+            color: #555;
+            font-size: 16px;
+            line-height: 2;
+            text-align: right;
+        }
+        
+        .modal-custom .modal-box .modal-body .info-row {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-custom .modal-box .modal-body .info-row strong {
+            color: #8B4513;
+        }
+        
+        .modal-custom .modal-box .btn-group-modal {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .modal-custom .modal-box .btn-group-modal button {
+            padding: 10px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .modal-custom .modal-box .btn-confirm {
+            background: #27AE60;
+            color: white;
+        }
+        .modal-custom .modal-box .btn-confirm:hover {
+            background: #1A6E3A;
+        }
+        
+        .modal-custom .modal-box .btn-cancel-modal {
+            background: #E74C3C;
+            color: white;
+        }
+        .modal-custom .modal-box .btn-cancel-modal:hover {
+            background: #C0392B;
+        }
+        
+        .day-display {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-top: 8px;
+            color: #555;
+            font-size: 16px;
+        }
+        
+        .day-display strong {
+            color: #8B4513;
+            font-size: 18px;
+        }
+        
+        .section-divider {
+            border: none;
+            border-top: 2px dashed #ddd;
+            margin: 25px 0;
+        }
+        
+        .preview-area {
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .preview-area img, .preview-area video {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 15px;
+            border: 2px solid #ddd;
+        }
+        
+        .custom-color-input {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .custom-color-input input[type="color"] {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            padding: 2px;
+        }
+        
+        .custom-color-input input[type="text"] {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .char-count {
+            font-size: 12px;
+            color: #888;
+            text-align: left;
+            margin-top: 3px;
+        }
+        
+        .char-count.warning {
+            color: #E74C3C;
+        }
+    </style>
+</head>
+<body>
+
+<div class="reserve-container">
+    <div class="reserve-box">
+        <h1>📅 رزرو نوبت</h1>
+        <p class="subtitle">✨ آرایشگاه رزمهر - زیبایی با کیفیت</p>
+        
+        <!-- ========== نام ========== -->
+        <div class="form-group">
+            <label>👤 نام <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="نام خود را وارد کنید..." maxlength="12" oninput="validatePersian(this, 'firstNameError')">
+            <div class="error-msg" id="firstNameError">❌ فقط حروف فارسی مجاز است (حداکثر ۱۲ حرف)</div>
+            <div class="char-count" id="firstNameCount">۰/۱۲</div>
+        </div>
+        
+        <!-- ========== نام خانوادگی ========== -->
+        <div class="form-group">
+            <label>👤 نام خانوادگی <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="نام خانوادگی خود را وارد کنید..." maxlength="12" oninput="validatePersian(this, 'lastNameError')">
+            <div class="error-msg" id="lastNameError">❌ فقط حروف فارسی مجاز است (حداکثر ۱۲ حرف)</div>
+            <div class="char-count" id="lastNameCount">۰/۱۲</div>
+        </div>
+        
+        <!-- ========== شماره ========== -->
+        <div class="form-group">
+            <label>📞 شماره تماس <span class="required">*</span></label>
+            <input type="text" id="phone" placeholder="مثال: 09123456789" maxlength="11" oninput="validatePhone(this, 'phoneError')">
+            <div class="error-msg" id="phoneError">❌ شماره باید دقیقاً ۱۱ رقم باشد (فقط عدد)</div>
+            <div class="char-count" id="phoneCount">۰/۱۱</div>
+        </div>
+        
+        <!-- ========== نوع خدمات ========== -->
+        <div class="form-group">
+            <label>✂️ برای چه کاری آمده‌اید؟ <span class="required">*</span></label>
+            <select id="serviceType" onchange="updatePrices()">
+                <option value="">انتخاب کنید...</option>
+                <option value="اپیلاسیون">💇‍♀️ اپیلاسیون</option>
+                <option value="رنگ مو">🎨 رنگ مو</option>
+                <option value="کوتاهی">✂️ کوتاهی</option>
+                <option value="حالت دهی">🌀 حالت دهی</option>
+                <option value="کراتین">💎 کراتین</option>
+                <option value="اکستنشن">🌿 اکستنشن</option>
+                <option value="ماسک مو">🧴 ماسک مو</option>
+                <option value="میکاپ">💄 میکاپ</option>
+            </select>
+        </div>
+        
+        <!-- ========== بخش اپیلاسیون ========== -->
+        <div id="epilationSection" style="display:none;">
+            <div class="form-group">
+                <label>📍 کجا؟</label>
+                <select id="epilationPlace" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="کله بدن">🦵 کله بدن - ۱,۵۰۰,۰۰۰ تومان</option>
+                    <option value="پاها">🦵 پاها - ۸۰۰,۰۰۰ تومان</option>
+                    <option value="دست‌ها">💪 دست‌ها - ۵۰۰,۰۰۰ تومان</option>
+                    <option value="صورت">😊 صورت - ۴۰۰,۰۰۰ تومان</option>
+                    <option value="زیر بغل">🙋 زیر بغل - ۳۰۰,۰۰۰ تومان</option>
+                    <option value="بیکینی">👙 بیکینی - ۶۰۰,۰۰۰ تومان</option>
+                    <option value="چلو">🦵 چلو (۴۰ سانتی) - ۷۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- ========== بخش رنگ مو ========== -->
+        <div id="colorSection" style="display:none;">
+            <div class="form-group">
+                <label>🎨 رنگ مو <span class="required">*</span></label>
+                <div class="custom-color-input">
+                    <select id="hairColor" onchange="updatePrices()" style="flex:1;">
+                        <option value="">انتخاب کنید...</option>
+                        <option value="سیاه">⬛ سیاه - ۱,۲۰۰,۰۰۰ تومان</option>
+                        <option value="قهوه‌ای">🟫 قهوه‌ای - ۱,۳۰۰,۰۰۰ تومان</option>
+                        <option value="شرابی">🟥 شرابی - ۱,۵۰۰,۰۰۰ تومان</option>
+                        <option value="نقره‌ای">⬜ نقره‌ای - ۲,۰۰۰,۰۰۰ تومان</option>
+                        <option value="شکلاتی">🍫 شکلاتی - ۱,۴۰۰,۰۰۰ تومان</option>
+                        <option value="مسی">🟧 مسی - ۱,۶۰۰,۰۰۰ تومان</option>
+                        <option value="خاکستری">🌫️ خاکستری - ۱,۸۰۰,۰۰۰ تومان</option>
+                        <option value="سایر">🎨 سایر (خودت بنویس)</option>
+                    </select>
+                    <input type="color" id="customColor" value="#8B4513" style="width:50px; height:50px; border:2px solid #ddd; border-radius:10px; cursor:pointer; padding:2px;">
+                    <input type="text" id="customColorText" placeholder="رنگ دلخواه..." style="flex:1; min-width:100px;">
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== بخش کوتاهی ========== -->
+        <div id="cutSection" style="display:none;">
+            <div class="form-group">
+                <label>✂️ چه نوع مدلی؟ <span class="required">*</span></label>
+                <select id="cutStyle" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="کوتاهی ساده">✂️ کوتاهی ساده - ۶۰۰,۰۰۰ تومان</option>
+                    <option value="مدل شیک">🌟 مدل شیک - ۹۰۰,۰۰۰ تومان</option>
+                    <option value="لایه‌لایه">🌀 لایه‌لایه - ۸۰۰,۰۰۰ تومان</option>
+                    <option value="جراحی">🔪 جراحی (مو) - ۱,۵۰۰,۰۰۰ تومان</option>
+                    <option value="کوتاهی کودک">👶 کوتاهی کودک - ۴۰۰,۰۰۰ تومان</option>
+                    <option value="سایر">✏️ سایر (خودت بنویس)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>📎 عکس یا فیلم مدل (اختیاری):</label>
+                <input type="file" id="cutFile" accept="image/*,video/*" onchange="previewFile(this)">
+                <div class="preview-area" id="cutPreview"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>✏️ مدل خودت را بنویس (اختیاری):</label>
+                <input type="text" id="customCut" placeholder="مثال: مدل کوتاهی شیک با چتری...">
+            </div>
+        </div>
+        
+        <!-- ========== بخش حالت دهی ========== -->
+        <div id="styleSection" style="display:none;">
+            <div class="form-group">
+                <label>🌀 نوع حالت دهی:</label>
+                <select id="styleType" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="فر کننده">🌀 فر کننده - ۷۰۰,۰۰۰ تومان</option>
+                    <option value="صاف کننده">📏 صاف کننده - ۶۰۰,۰۰۰ تومان</option>
+                    <option value="حالت دهی حرارتی">🔥 حرارتی - ۸۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- ========== بخش کراتین ========== -->
+        <div id="keratinSection" style="display:none;">
+            <div class="form-group">
+                <label>💎 نوع کراتین:</label>
+                <select id="keratinType" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="کراتین معمولی">💎 معمولی - ۱,۲۰۰,۰۰۰ تومان</option>
+                    <option value="کراتین پیشرفته">🌟 پیشرفته - ۲,۰۰۰,۰۰۰ تومان</option>
+                    <option value="کراتین طلایی">✨ طلایی - ۳,۰۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- ========== بخش اکستنشن ========== -->
+        <div id="extensionSection" style="display:none;">
+            <div class="form-group">
+                <label>🌿 نوع اکستنشن:</label>
+                <select id="extensionType" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="اکستنشن معمولی">🌿 معمولی - ۲,۰۰۰,۰۰۰ تومان</option>
+                    <option value="اکستنشن طبیعی">🌸 طبیعی - ۳,۰۰۰,۰۰۰ تومان</option>
+                    <option value="اکستنشن حرارتی">🔥 حرارتی - ۴,۰۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- ========== بخش ماسک مو ========== -->
+        <div id="maskSection" style="display:none;">
+            <div class="form-group">
+                <label>🧴 نوع ماسک:</label>
+                <select id="maskType" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="ماسک گیاهی">🌿 گیاهی - ۵۰۰,۰۰۰ تومان</option>
+                    <option value="ماسک ترمیمی">💪 ترمیمی - ۷۰۰,۰۰۰ تومان</option>
+                    <option value="ماسک کراتینه">💎 کراتینه - ۹۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- ========== بخش میکاپ ========== -->
+        <div id="makeupSection" style="display:none;">
+            <div class="form-group">
+                <label>💄 نوع میکاپ:</label>
+                <select id="makeupType" onchange="updatePrices()">
+                    <option value="">انتخاب کنید...</option>
+                    <option value="میکاپ ساده">💄 ساده - ۷۰۰,۰۰۰ تومان</option>
+                    <option value="میکاپ نیمه سنگین">✨ نیمه سنگین - ۱,۲۰۰,۰۰۰ تومان</option>
+                    <option value="میکاپ سنگین">🌟 سنگین - ۲,۰۰۰,۰۰۰ تومان</option>
+                    <option value="میکاپ عروس">👰 عروس - ۳,۰۰۰,۰۰۰ تومان</option>
+                </select>
+            </div>
+        </div>
+        
+        <hr class="section-divider">
+        
+        <!-- ========== توضیحات ========== -->
+        <div class="form-group">
+            <label>📝 توضیحات (نوع مو یا هر چیزی که داری):</label>
+            <textarea id="description" placeholder="مثال: موهای من خشک است، قبلاً رنگ کردم..."></textarea>
+        </div>
+        
+        <!-- ========== انتخاب روز (فارسی) ========== -->
+        <div class="form-group">
+            <label>📅 کدام روز؟ <span class="required">*</span></label>
+            <input type="date" id="reserveDate" onchange="updateDayName()">
+            <div class="day-display" id="dayDisplay">📆 <strong id="dayName">روز را انتخاب کنید</strong></div>
+        </div>
+        
+        <!-- ========== نمایش قیمت کل ========== -->
+        <div class="total-price" id="totalPrice">
+            💰 مبلغ قابل پرداخت: <span id="priceAmount">۰</span> تومان
+        </div>
+        
+        <!-- ========== دکمه‌ها ========== -->
+        <div class="btn-group-form">
+            <button class="btn-submit" onclick="submitReserve()">✅ ثبت نوبت</button>
+            <button class="btn-cancel" onclick="cancelReserve()">❌ انصراف</button>
+            <button class="btn-back" onclick="window.location.href='Asli.html'">🔙 برگشت</button>
+        </div>
+        
+        <div class="msg-box" id="msgBox"></div>
+    </div>
+</div>
+
+<!-- ========== مودال تأیید ========== -->
+<div class="modal-custom" id="confirmModal">
+    <div class="modal-box">
+        <h3>⚠️ تأیید نوبت</h3>
+        <div class="modal-body" id="confirmBody"></div>
+        <div class="btn-group-modal">
+            <button class="btn-confirm" onclick="confirmReserve()">✅ بله، ثبت کن</button>
+            <button class="btn-cancel-modal" onclick="closeConfirm()">❌ خیر</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== اعتبارسنجی نام (فقط فارسی، max 12) ==========
+    function validatePersian(input, errorId) {
+        var value = input.value;
+        var error = document.getElementById(errorId);
+        var count = document.getElementById(errorId.replace('Error', 'Count'));
+        
+        if (count) {
+            count.innerText = value.length + '/۱۲';
+            if (value.length >= 10) {
+                count.classList.add('warning');
+            } else {
+                count.classList.remove('warning');
+            }
+        }
+        
+        var persianRegex = /^[\u0600-\u06FF\uFB8A\u067E\u0686\u06AF\u200C\s]*$/;
+        
+        if (value.length === 0) {
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return;
+        }
+        
+        if (!persianRegex.test(value)) {
+            input.classList.add('error');
+            error.classList.add('show');
+            error.innerText = '❌ فقط حروف فارسی مجاز است (عدد و انگلیسی ممنوع)';
+        } else if (value.length > 12) {
+            input.classList.add('error');
+            error.classList.add('show');
+            error.innerText = '❌ حداکثر ۱۲ حرف مجاز است';
+        } else {
+            input.classList.remove('error');
+            error.classList.remove('show');
+        }
+    }
+    
+    // ========== اعتبارسنجی شماره (فقط ۱۱ رقم) ==========
+    function validatePhone(input, errorId) {
+        var value = input.value;
+        var error = document.getElementById(errorId);
+        var count = document.getElementById('phoneCount');
+        
+        var numRegex = /^[0-9]*$/;
+        
+        if (count) {
+            count.innerText = value.length + '/۱۱';
+            if (value.length >= 9) {
+                count.classList.add('warning');
+            } else {
+                count.classList.remove('warning');
+            }
+        }
+        
+        if (value.length === 0) {
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return;
+        }
+        
+        if (!numRegex.test(value)) {
+            input.classList.add('error');
+            error.classList.add('show');
+            error.innerText = '❌ فقط عدد مجاز است (انگلیسی و حروف ممنوع)';
+        } else if (value.length !== 11) {
+            input.classList.add('error');
+            error.classList.add('show');
+            error.innerText = '❌ شماره باید دقیقاً ۱۱ رقم باشد (الان ' + value.length + ' رقم)';
+        } else {
+            input.classList.remove('error');
+            error.classList.remove('show');
+        }
+    }
+    
+    // ========== نمایش پیام ==========
+    function showMsg(text, type) {
+        var msg = document.getElementById('msgBox');
+        msg.className = 'msg-box ' + type;
+        msg.innerText = text;
+        setTimeout(function() {
+            msg.style.display = 'none';
+        }, 5000);
+    }
+    
+    // ========== تنظیم تاریخ پیش‌فرض ==========
+    function setDefaultDate() {
+        var today = new Date();
+        var dateInput = document.getElementById('reserveDate');
+        dateInput.value = today.toISOString().split('T')[0];
+        dateInput.min = today.toISOString().split('T')[0];
+        updateDayName();
+    }
+    
+    // ========== تبدیل تاریخ به فارسی (جدول) ==========
+    function toPersianDate(date) {
+        var persianDate = new Intl.DateTimeFormat('fa-IR', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        }).format(date);
+        
+        // جایگزینی کاراکترهای اضافی برای زیبایی
+        persianDate = persianDate.replace('،', ' -');
+        
+        return persianDate;
+    }
+    
+    // ========== تشخیص روز هفته (فارسی) ==========
+    function updateDayName() {
+        var dateInput = document.getElementById('reserveDate');
+        var dateValue = dateInput.value;
+        
+        if (!dateValue) {
+            document.getElementById('dayName').innerHTML = 'روز را انتخاب کنید';
+            return;
+        }
+        
+        var d = new Date(dateValue);
+        var persianDate = toPersianDate(d);
+        
+        document.getElementById('dayName').innerHTML = persianDate;
+    }
+    
+    // ========== پیش‌نمایش فایل ==========
+    function previewFile(input) {
+        var preview = document.getElementById('cutPreview');
+        var file = input.files[0];
+        
+        if (!file) {
+            preview.innerHTML = '';
+            return;
+        }
+        
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            var html = '';
+            if (file.type.startsWith('image/')) {
+                html = `<img src="${e.target.result}" alt="پیش‌نمایش">`;
+            } else if (file.type.startsWith('video/')) {
+                html = `<video controls src="${e.target.result}" style="max-width:100%; max-height:200px; border-radius:15px;"></video>`;
+            }
+            preview.innerHTML = html;
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    // ========== نمایش بخش‌ها بر اساس نوع خدمت ==========
+    function updatePrices() {
+        var service = document.getElementById('serviceType').value;
+        
+        var sections = ['epilationSection', 'colorSection', 'cutSection', 'styleSection', 
+                        'keratinSection', 'extensionSection', 'maskSection', 'makeupSection'];
+        sections.forEach(function(id) {
+            document.getElementById(id).style.display = 'none';
+        });
+        
+        if (service === 'اپیلاسیون') {
+            document.getElementById('epilationSection').style.display = 'block';
+        } else if (service === 'رنگ مو') {
+            document.getElementById('colorSection').style.display = 'block';
+        } else if (service === 'کوتاهی') {
+            document.getElementById('cutSection').style.display = 'block';
+        } else if (service === 'حالت دهی') {
+            document.getElementById('styleSection').style.display = 'block';
+        } else if (service === 'کراتین') {
+            document.getElementById('keratinSection').style.display = 'block';
+        } else if (service === 'اکستنشن') {
+            document.getElementById('extensionSection').style.display = 'block';
+        } else if (service === 'ماسک مو') {
+            document.getElementById('maskSection').style.display = 'block';
+        } else if (service === 'میکاپ') {
+            document.getElementById('makeupSection').style.display = 'block';
+        }
+        
+        calculateTotal();
+    }
+    
+    // ========== محاسبه قیمت کل ==========
+    function calculateTotal() {
+        var total = 0;
+        var service = document.getElementById('serviceType').value;
+        
+        if (service === 'اپیلاسیون') {
+            var place = document.getElementById('epilationPlace').value;
+            if (place === 'کله بدن') total = 1500000;
+            else if (place === 'پاها') total = 800000;
+            else if (place === 'دست‌ها') total = 500000;
+            else if (place === 'صورت') total = 400000;
+            else if (place === 'زیر بغل') total = 300000;
+            else if (place === 'بیکینی') total = 600000;
+            else if (place === 'چلو') total = 700000;
+            
+        } else if (service === 'رنگ مو') {
+            var color = document.getElementById('hairColor').value;
+            if (color === 'سیاه') total = 1200000;
+            else if (color === 'قهوه‌ای') total = 1300000;
+            else if (color === 'شرابی') total = 1500000;
+            else if (color === 'نقره‌ای') total = 2000000;
+            else if (color === 'شکلاتی') total = 1400000;
+            else if (color === 'مسی') total = 1600000;
+            else if (color === 'خاکستری') total = 1800000;
+            
+        } else if (service === 'کوتاهی') {
+            var cut = document.getElementById('cutStyle').value;
+            if (cut === 'کوتاهی ساده') total = 600000;
+            else if (cut === 'مدل شیک') total = 900000;
+            else if (cut === 'لایه‌لایه') total = 800000;
+            else if (cut === 'جراحی') total = 1500000;
+            else if (cut === 'کوتاهی کودک') total = 400000;
+            
+        } else if (service === 'حالت دهی') {
+            var style = document.getElementById('styleType').value;
+            if (style === 'فر کننده') total = 700000;
+            else if (style === 'صاف کننده') total = 600000;
+            else if (style === 'حالت دهی حرارتی') total = 800000;
+            
+        } else if (service === 'کراتین') {
+            var keratin = document.getElementById('keratinType').value;
+            if (keratin === 'کراتین معمولی') total = 1200000;
+            else if (keratin === 'کراتین پیشرفته') total = 2000000;
+            else if (keratin === 'کراتین طلایی') total = 3000000;
+            
+        } else if (service === 'اکستنشن') {
+            var ext = document.getElementById('extensionType').value;
+            if (ext === 'اکستنشن معمولی') total = 2000000;
+            else if (ext === 'اکستنشن طبیعی') total = 3000000;
+            else if (ext === 'اکستنشن حرارتی') total = 4000000;
+            
+        } else if (service === 'ماسک مو') {
+            var mask = document.getElementById('maskType').value;
+            if (mask === 'ماسک گیاهی') total = 500000;
+            else if (mask === 'ماسک ترمیمی') total = 700000;
+            else if (mask === 'ماسک کراتینه') total = 900000;
+            
+        } else if (service === 'میکاپ') {
+            var makeup = document.getElementById('makeupType').value;
+            if (makeup === 'میکاپ ساده') total = 700000;
+            else if (makeup === 'میکاپ نیمه سنگین') total = 1200000;
+            else if (makeup === 'میکاپ سنگین') total = 2000000;
+            else if (makeup === 'میکاپ عروس') total = 3000000;
+        }
+        
+        document.getElementById('priceAmount').innerText = total.toLocaleString('fa-IR');
+        return total;
+    }
+    
+    // ========== ثبت نوبت ==========
+    var pendingReserve = null;
+    var fileData = null;
+    var fileType = null;
+    
+    function submitReserve() {
+        var firstName = document.getElementById('firstName').value;
+        var lastName = document.getElementById('lastName').value;
+        var phone = document.getElementById('phone').value;
+        var service = document.getElementById('serviceType').value;
+        var date = document.getElementById('reserveDate').value;
+        var desc = document.getElementById('description').value;
+        var total = calculateTotal();
+        
+        var hasError = false;
+        
+        if (!firstName || firstName.length === 0) {
+            document.getElementById('firstName').classList.add('error');
+            document.getElementById('firstNameError').classList.add('show');
+            document.getElementById('firstNameError').innerText = '❌ لطفاً نام خود را وارد کنید';
+            hasError = true;
+        }
+        
+        if (!lastName || lastName.length === 0) {
+            document.getElementById('lastName').classList.add('error');
+            document.getElementById('lastNameError').classList.add('show');
+            document.getElementById('lastNameError').innerText = '❌ لطفاً نام خانوادگی خود را وارد کنید';
+            hasError = true;
+        }
+        
+        if (!phone || phone.length === 0) {
+            document.getElementById('phone').classList.add('error');
+            document.getElementById('phoneError').classList.add('show');
+            document.getElementById('phoneError').innerText = '❌ لطفاً شماره تماس خود را وارد کنید';
+            hasError = true;
+        } else if (phone.length !== 11) {
+            document.getElementById('phone').classList.add('error');
+            document.getElementById('phoneError').classList.add('show');
+            document.getElementById('phoneError').innerText = '❌ شماره باید دقیقاً ۱۱ رقم باشد (الان ' + phone.length + ' رقم)';
+            hasError = true;
+        } else if (!/^[0-9]*$/.test(phone)) {
+            document.getElementById('phone').classList.add('error');
+            document.getElementById('phoneError').classList.add('show');
+            document.getElementById('phoneError').innerText = '❌ فقط عدد مجاز است';
+            hasError = true;
+        }
+        
+        if (!service) {
+            document.getElementById('serviceType').classList.add('error');
+            hasError = true;
+            showMsg('❌ لطفاً نوع خدمات را انتخاب کنید!', 'error');
+            return;
+        }
+        
+        if (!date) {
+            showMsg('❌ لطفاً تاریخ را انتخاب کنید!', 'error');
+            return;
+        }
+        
+        if (total === 0) {
+            showMsg('❌ لطفاً یک خدمت معتبر انتخاب کنید!', 'error');
+            return;
+        }
+        
+        if (hasError) {
+            showMsg('❌ لطفاً خطاهای فرم را اصلاح کنید!', 'error');
+            return;
+        }
+        
+        pendingReserve = {
+            firstName: firstName,
+            lastName: lastName,
+            phone: phone,
+            service: service,
+            date: date,
+            desc: desc || 'ندارد',
+            price: total,
+            file: fileData,
+            fileType: fileType,
+            customCut: document.getElementById('customCut') ? document.getElementById('customCut').value : '',
+            hairColor: document.getElementById('hairColor') ? document.getElementById('hairColor').value : '',
+            customColorText: document.getElementById('customColorText') ? document.getElementById('customColorText').value : '',
+            epilationPlace: document.getElementById('epilationPlace') ? document.getElementById('epilationPlace').value : '',
+            cutStyle: document.getElementById('cutStyle') ? document.getElementById('cutStyle').value : ''
+        };
+        
+        var dayName = document.getElementById('dayName').innerHTML;
+        
+        document.getElementById('confirmBody').innerHTML = `
+            <div class="info-row"><strong>👤 نام:</strong> ${firstName} ${lastName}</div>
+            <div class="info-row"><strong>📞 شماره:</strong> ${phone}</div>
+            <div class="info-row"><strong>✂️ خدمات:</strong> ${service}</div>
+            <div class="info-row"><strong>📅 تاریخ:</strong> ${dayName}</div>
+            <div class="info-row"><strong>💰 مبلغ:</strong> ${total.toLocaleString('fa-IR')} تومان</div>
+            ${desc ? `<div class="info-row"><strong>📝 توضیحات:</strong> ${desc}</div>` : ''}
+        `;
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+    
+    function confirmReserve() {
+        var data = JSON.parse(localStorage.getItem('reserveData')) || [];
+        
+        var reserve = {
+            firstName: pendingReserve.firstName,
+            lastName: pendingReserve.lastName,
+            phone: pendingReserve.phone,
+            service: pendingReserve.service,
+            date: pendingReserve.date,
+            desc: pendingReserve.desc,
+            price: pendingReserve.price,
+            status: 'در انتظار تأیید',
+            dateReserved: new Date().toLocaleDateString('fa-IR'),
+            dayName: document.getElementById('dayName').innerHTML,
+            customCut: pendingReserve.customCut || '',
+            hairColor: pendingReserve.hairColor || '',
+            customColorText: pendingReserve.customColorText || '',
+            epilationPlace: pendingReserve.epilationPlace || '',
+            cutStyle: pendingReserve.cutStyle || ''
+        };
+        
+        if (pendingReserve.file) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                reserve.file = e.target.result;
+                reserve.fileType = pendingReserve.fileType;
+                data.push(reserve);
+                localStorage.setItem('reserveData', JSON.stringify(data));
+                showMsg('✅ نوبت شما با موفقیت ثبت شد!', 'success');
+                clearForm();
+            };
+            reader.readAsDataURL(pendingReserve.file);
+        } else {
+            data.push(reserve);
+            localStorage.setItem('reserveData', JSON.stringify(data));
+            showMsg('✅ نوبت شما با موفقیت ثبت شد!', 'success');
+            clearForm();
+        }
+        
+        closeConfirm();
+    }
+    
+    function clearForm() {
+        document.getElementById('firstName').value = '';
+        document.getElementById('lastName').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('serviceType').value = '';
+        document.getElementById('description').value = '';
+        document.getElementById('cutPreview').innerHTML = '';
+        document.getElementById('priceAmount').innerText = '۰';
+        document.getElementById('firstNameCount').innerText = '۰/۱۲';
+        document.getElementById('lastNameCount').innerText = '۰/۱۲';
+        document.getElementById('phoneCount').innerText = '۰/۱۱';
+        
+        document.querySelectorAll('.error').forEach(function(el) {
+            el.classList.remove('error');
+        });
+        document.querySelectorAll('.error-msg').forEach(function(el) {
+            el.classList.remove('show');
+        });
+        
+        var sections = ['epilationSection', 'colorSection', 'cutSection', 'styleSection', 
+                        'keratinSection', 'extensionSection', 'maskSection', 'makeupSection'];
+        sections.forEach(function(id) {
+            document.getElementById(id).style.display = 'none';
+        });
+        
+        setDefaultDate();
+        pendingReserve = null;
+        fileData = null;
+        fileType = null;
+    }
+    
+    function cancelReserve() {
+        showMsg('❌ آیا مطمئنی که می‌خواهی انصراف بدی؟', 'error');
+        setTimeout(function() {
+            window.location.href = 'Asli.html';
+        }, 1500);
+    }
+    
+    function closeConfirm() {
+        document.getElementById('confirmModal').style.display = 'none';
+    }
+    
+    // ========== بارگذاری اولیه ==========
+    setDefaultDate();
+</script>
+
+</body>
+</html>

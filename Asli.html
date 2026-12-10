@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سایت رسمی آرایشگاه رزمهر</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style> 
+        body {
+            background-color: #db9589;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .card video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .card .info {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .card .info h3 {
+            color: #8B4513;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            margin: 0 0 8px 0;
+        }
+        
+        .card .info p {
+            color: #555;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            max-width: 550px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .modal-content video {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        
+        .modal-content h3 {
+            color: #8B4513;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 900;
+            font-size: 22px;
+            margin: 15px 0 10px 0;
+        }
+        
+        .modal-content p {
+            color: #555;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 17px;
+            line-height: 2;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 35px;
+            cursor: pointer;
+            color: #888;
+            background: none;
+            border: none;
+            transition: 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+        
+        /* ========== کادر تماس ========== */
+        .contact-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+        }
+        
+        .contact-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 35px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            z-index: 1000;
+            min-width: 350px;
+            max-width: 90%;
+            text-align: center;
+            direction: rtl;
+        }
+        
+        .contact-box h2 {
+            color: #8B4513;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 900;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-box .close-contact {
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #888;
+            background: none;
+            border: none;
+            transition: 0.3s;
+        }
+        
+        .contact-box .close-contact:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+        
+        .contact-box .phone-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .contact-box .phone-item .number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            font-family: 'Vazirmatn', sans-serif;
+            direction: ltr;
+        }
+        
+        .contact-box .phone-item .label {
+            font-size: 15px;
+            color: #888;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+        }
+        
+        .contact-box .copy-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        
+        .contact-box .copy-btn:hover {
+            background: #5D2E0C;
+        }
+        
+        .contact-box .copy-btn.copied {
+            background: #27AE60;
+        }
+        
+        .contact-box .copy-msg {
+            display: none;
+            color: #27AE60;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        /* نظرات */
+        .comments-section {
+            background-color: rgb(112, 51, 23);
+            color: bisque;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        
+        .comments-section h2 {
+            color: #ffd700;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .comment-form {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .comment-form input, .comment-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 16px;
+            background: rgba(255,255,255,0.9);
+            box-sizing: border-box;
+        }
+        
+        .comment-form textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            direction: ltr;
+        }
+        
+        .stars .star {
+            font-size: 40px;
+            cursor: pointer;
+            color: #ddd;
+            transition: 0.3s;
+            user-select: none;
+        }
+        
+        .stars .star.active {
+            color: #ffd700;
+        }
+        
+        .stars .star:hover {
+            transform: scale(1.2);
+        }
+        
+        .comment-form .submit-comment {
+            background: #27AE60;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+        
+        .comment-form .submit-comment:hover {
+            background: #1A6E3A;
+            transform: scale(1.02);
+        }
+        
+        .comments-list {
+            margin-top: 20px;
+        }
+        
+        .comment-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-right: 4px solid #ffd700;
+        }
+        
+        .comment-item .comment-name {
+            font-size: 18px;
+            color: #ffd700;
+            font-weight: 900;
+        }
+        
+        .comment-item .comment-text {
+            font-size: 16px;
+            color: #f5f5f5;
+            margin: 5px 0;
+            font-weight: 400;
+        }
+        
+        .comment-item .comment-stars {
+            color: #ffd700;
+            font-size: 20px;
+            direction: ltr;
+        }
+        
+        .comment-item .comment-reply {
+            background: rgba(39, 174, 96, 0.3);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 8px;
+            border-right: 3px solid #27AE60;
+            color: #e8f5e9;
+        }
+        
+        .comment-item .comment-reply strong {
+            color: #81c784;
+        }
+        
+        .empty-msg {
+            text-align: center;
+            color: #888;
+            font-size: 20px;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 992px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            .contact-box {
+                min-width: unset;
+                padding: 20px;
+            }
+            .contact-box .phone-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>    
+</head>
+<body>
+    <center>
+        <h1 style="font-family: 'Vazirmatn', sans-serif; font-weight: 900; font-size: 48px;">
+            !آرایشگاه رزمهر!
+        </h1>
+    </center>
+    
+    <h1 style="background-color: rgb(112, 51, 23); color: bisque; font-family: 'Vazirmatn', sans-serif; font-weight: 700; padding: 20px; border-radius: 20px;">
+        <center>
+            <address style="font-style: normal; font-size: 22px;">
+                شماره: 0624 132 0918
+            </address>
+            <address style="font-style: normal; font-size: 20px; margin-top: 10px;">
+                آدرس: کرمانشاه - 22 بهمن - خیابان برق - کوچه ی بیستم - سالن زیبایی رزمهر
+            </address>
+        </center>
+    </h1>
+    
+    <hr style="border: 3px solid #8B4513; border-radius: 10px;"> 
+    
+    <h1 style="background-color: rgb(112, 51, 23); color: bisque; font-family: 'Vazirmatn', sans-serif; font-weight: 700; padding: 20px; border-radius: 20px;">    
+        <center>
+            <div class="btn-group">
+                <a href="rah.html">
+                    <button style="background-color: #FF6B35; border: none; border-radius: 30px; padding: 5px 20px; cursor: pointer;" 
+                            onmouseover="this.style.backgroundColor='#CC4400'" 
+                            onmouseout="this.style.backgroundColor='#FF6B35'">
+                        <h1 style="color: white; font-family: 'Vazirmatn', sans-serif; margin: 0; font-size: 24px;">راهنما</h1>
+                    </button>
+                </a>
+                
+                <a href="G.html">
+                    <button style="background-color: #3498DB; border: none; border-radius: 30px; padding: 5px 20px; cursor: pointer;" 
+                            onmouseover="this.style.backgroundColor='#1A5276'" 
+                            onmouseout="this.style.backgroundColor='#3498DB'">
+                        <h1 style="color: white; font-family: 'Vazirmatn', sans-serif; margin: 0; font-size: 24px;">رزرو</h1>
+                    </button>
+                </a>
+                
+ <a href="L.html">
+                    <button style="background-color: #d40909; border: none; border-radius: 30px; padding: 5px 20px; cursor: pointer;" 
+                            onmouseover="this.style.backgroundColor='#AD250C'" 
+                            onmouseout="this.style.backgroundColor='#d40909'">
+                        <h1 style="color: white; font-family: 'Vazirmatn', sans-serif; margin: 0; font-size: 24px;">قیمت</h1>
+                    </button>
+                </a>
+
+                <!-- دکمه تماس با onclick -->
+                <button style="background-color: #27AE60; border: none; border-radius: 30px; padding: 5px 20px; cursor: pointer;" 
+                        onmouseover="this.style.backgroundColor='#1A6E3A'" 
+                        onmouseout="this.style.backgroundColor='#27AE60'"
+                        onclick="showContact()">
+                    <h1 style="color: white; font-family: 'Vazirmatn', sans-serif; margin: 0; font-size: 24px;">تماس</h1>
+                </button>
+                
+                <a href="D.html">
+                    <button style="background-color: #9B59B6; border: none; border-radius: 30px; padding: 5px 20px; cursor: pointer;" 
+                            onmouseover="this.style.backgroundColor='#6C3483'" 
+                            onmouseout="this.style.backgroundColor='#9B59B6'">
+                        <h1 style="color: white; font-family: 'Vazirmatn', sans-serif; margin: 0; font-size: 24px;">درباره ما</h1>
+                    </button>
+                </a>
+            </div>
+        </center>
+    </h1>
+    
+    <!-- نمونه کارها -->
+    <h1 style="background-color: rgb(112, 51, 23); color: bisque; font-family: 'Vazirmatn', sans-serif; font-weight: 700; padding: 20px; border-radius: 20px; margin-top: 20px;">
+        <center>
+            <h2 style="color: #ffd700; font-size: 32px;">✨ نمونه کارهای ما ✨</h2>
+        </center>
+    </h1>
+    
+    <div class="gallery" id="gallery"></div>
+    
+    <!-- نظرات -->
+    <div class="comments-section">
+        <h2>💬 نظرات شما</h2>
+        
+        <div class="comment-form">
+            <input type="text" id="commentName" placeholder="👤 نام و نام خانوادگی">
+            <textarea id="commentText" placeholder="📝 نظر خود را بنویسید..."></textarea>
+            
+            <div class="stars" id="starContainer">
+                <span class="star" data-value="1" onclick="setStar(1)">☆</span>
+                <span class="star" data-value="2" onclick="setStar(2)">☆</span>
+                <span class="star" data-value="3" onclick="setStar(3)">☆</span>
+                <span class="star" data-value="4" onclick="setStar(4)">☆</span>
+                <span class="star" data-value="5" onclick="setStar(5)">☆</span>
+            </div>
+            
+            <button class="submit-comment" onclick="submitComment()">📨 ارسال نظر</button>
+        </div>
+        
+        <div class="comments-list" id="commentsList"></div>
+    </div>
+    
+    <!-- ========== کادر تماس ========== -->
+    <div class="contact-overlay" id="contactOverlay" onclick="hideContact()"></div>
+    
+    <div class="contact-box" id="contactBox">
+        <button class="close-contact" onclick="hideContact()">✕</button>
+        <h2>📞 تماس با ما</h2>
+        
+        <!-- شماره کاری -->
+        <div class="phone-item">
+            <span class="label">🏢 شماره کاری:</span>
+            <span class="number" id="phoneWork">0918 132 0624</span>
+            <button class="copy-btn" onclick="copyNumber('phoneWork')">📋 کپی</button>
+        </div>
+        
+        <!-- شماره شخصی -->
+        <div class="phone-item">
+            <span class="label">📱 شماره شخصی:</span>
+            <span class="number" id="phonePersonal">38251447</span>
+            <button class="copy-btn" onclick="copyNumber('phonePersonal')">📋 کپی</button>
+        </div>
+        
+        <div class="copy-msg" id="copyMsg">✅ کپی شد!</div>
+    </div>
+    
+    <!-- مودال -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <img id="modalImage" src="" alt="نمونه کار">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+    
+    <script>
+        // ========== کادر تماس ==========
+        function showContact() {
+            document.getElementById('contactOverlay').style.display = 'block';
+            document.getElementById('contactBox').style.display = 'block';
+            document.getElementById('copyMsg').style.display = 'none';
+        }
+        
+        function hideContact() {
+            document.getElementById('contactOverlay').style.display = 'none';
+            document.getElementById('contactBox').style.display = 'none';
+        }
+        
+        function copyNumber(id) {
+            var text = document.getElementById(id).innerText;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                var msg = document.getElementById('copyMsg');
+                msg.style.display = 'block';
+                setTimeout(function() {
+                    msg.style.display = 'none';
+                }, 2000);
+            }).catch(function() {
+                // روش قدیمی
+                var temp = document.createElement('input');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                
+                var msg = document.getElementById('copyMsg');
+                msg.style.display = 'block';
+                setTimeout(function() {
+                    msg.style.display = 'none';
+                }, 2000);
+            });
+        }
+        
+        // ========== ستاره‌ها ==========
+        var selectedStar = 0;
+        
+        function setStar(value) {
+            selectedStar = value;
+            var stars = document.querySelectorAll('.star');
+            stars.forEach(function(star) {
+                var val = parseInt(star.getAttribute('data-value'));
+                if (val <= value) {
+                    star.classList.add('active');
+                    star.innerHTML = '★';
+                } else {
+                    star.classList.remove('active');
+                    star.innerHTML = '☆';
+                }
+            });
+        }
+        
+        // ========== ارسال نظر ==========
+        function submitComment() {
+            var name = document.getElementById('commentName').value;
+            var text = document.getElementById('commentText').value;
+            
+            if (!name || !text) {
+                alert('❌ لطفاً نام و نظر خود را وارد کنید!');
+                return;
+            }
+            
+            if (selectedStar === 0) {
+                alert('❌ لطفاً حداقل ۱ ستاره انتخاب کنید!');
+                return;
+            }
+            
+            var comments = JSON.parse(localStorage.getItem('commentsData')) || [];
+            
+            comments.push({
+                name: name,
+                text: text,
+                stars: selectedStar,
+                date: new Date().toLocaleDateString('fa-IR'),
+                reply: null
+            });
+            
+            localStorage.setItem('commentsData', JSON.stringify(comments));
+            
+            document.getElementById('commentName').value = '';
+            document.getElementById('commentText').value = '';
+            
+            var stars = document.querySelectorAll('.star');
+            stars.forEach(function(star) {
+                star.classList.remove('active');
+                star.innerHTML = '☆';
+            });
+            selectedStar = 0;
+            
+            loadComments();
+            alert('✅ نظر شما با موفقیت ارسال شد!');
+        }
+        
+        // ========== بارگذاری نظرات ==========
+        function loadComments() {
+            var list = document.getElementById('commentsList');
+            var comments = JSON.parse(localStorage.getItem('commentsData')) || [];
+            
+            list.innerHTML = '';
+            
+            if (comments.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#ccc; padding:20px;">هنوز نظری ثبت نشده است. اولین نفر باشید! 🌟</p>';
+                return;
+            }
+            
+            var sorted = comments.slice().reverse();
+            sorted.forEach(function(item) {
+                var div = document.createElement('div');
+                div.className = 'comment-item';
+                
+                var starHtml = '';
+                for (var i = 1; i <= 5; i++) {
+                    if (i <= item.stars) {
+                        starHtml += '★';
+                    } else {
+                        starHtml += '☆';
+                    }
+                }
+                
+                var replyHtml = '';
+                if (item.reply) {
+                    replyHtml = `<div class="comment-reply"><strong>📩 پاسخ مدیر:</strong> ${item.reply}</div>`;
+                }
+                
+                div.innerHTML = `
+                    <div class="comment-name">${item.name}</div>
+                    <div class="comment-text">${item.text}</div>
+                    <div class="comment-stars">${starHtml}</div>
+                    <div style="font-size:12px; color:#aaa; margin-top:5px;">📅 ${item.date}</div>
+                    ${replyHtml}
+                `;
+                list.appendChild(div);
+            });
+        }
+        
+        // ========== بارگذاری گالری ==========
+        function loadGallery() {
+            var gallery = document.getElementById('gallery');
+            var data = JSON.parse(localStorage.getItem('galleryData')) || [];
+            
+            gallery.innerHTML = '';
+            
+            if (data.length === 0) {
+                gallery.innerHTML = '<div class="empty-msg">📭 هنوز نمونه کاری وجود ندارد.<br>برای افزودن به بخش مدیریت بروید.</div>';
+                return;
+            }
+            
+            data.forEach(function(item) {
+                var card = document.createElement('div');
+                card.className = 'card';
+                
+                var mediaHtml = '';
+                if (item.type && item.type.startsWith('video/')) {
+                    mediaHtml = `<video src="${item.image}" controls></video>`;
+                } else {
+                    mediaHtml = `<img src="${item.image}" alt="${item.title}">`;
+                }
+                
+                card.innerHTML = `
+                    ${mediaHtml}
+                    <div class="info">
+                        <h3>${item.title}</h3>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+                
+                card.onclick = function() {
+                    openModal(item.image, item.title, item.desc, item.type);
+                };
+                
+                gallery.appendChild(card);
+            });
+        }
+        
+        function openModal(img, title, desc, type) {
+            var modalImg = document.getElementById('modalImage');
+            
+            var oldVideo = document.querySelector('.modal-video');
+            if (oldVideo) oldVideo.remove();
+            
+            if (type && type.startsWith('video/')) {
+                modalImg.style.display = 'none';
+                
+                var video = document.createElement('video');
+                video.className = 'modal-video';
+                video.src = img;
+                video.controls = true;
+                video.style.width = '100%';
+                video.style.maxHeight = '350px';
+                video.style.borderRadius = '15px';
+                document.querySelector('.modal-content').insertBefore(video, modalImg);
+            } else {
+                modalImg.style.display = 'block';
+                modalImg.src = img;
+            }
+            
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        document.getElementById('modal').onclick = function(e) {
+            if (e.target === this) closeModal();
+        };
+        
+        // ========== آمار بازدید ==========
+        var views = parseInt(localStorage.getItem('siteViews')) || 0;
+        views++;
+        localStorage.setItem('siteViews', views);
+        
+        // ========== بارگذاری اولیه ==========
+        loadGallery();
+        loadComments();
+    </script>
+</body>
+</html>
